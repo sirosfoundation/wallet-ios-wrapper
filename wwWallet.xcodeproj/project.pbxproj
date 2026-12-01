@@ -28,7 +28,6 @@
 		A0A611002DE9C7B800BF10CE /* SwiftCBOR in Frameworks */ = {isa = PBXBuildFile; productRef = A0A610FF2DE9C7B800BF10CE /* SwiftCBOR */; };
 		A0A7BEC62F8FEB0B00F27AE1 /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0A7BEC52F8FEB0B00F27AE1 /* Extensions.swift */; };
 		A0D3D71030879AB40075B8F2 /* WiredConnectionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0D3D70F30879AB40075B8F2 /* WiredConnectionManager.swift */; };
-		A0E498052E42194300AA9C23 /* Settings.bundle in Resources */ = {isa = PBXBuildFile; fileRef = A0E498042E42194300AA9C23 /* Settings.bundle */; };
 		A0F7A1792DB68B5A009F3178 /* Logger+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0F7A1782DB68B5A009F3178 /* Logger+Extensions.swift */; };
 		B40A36272CFA01CA0044D2C6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B40A361C2CFA01CA0044D2C6 /* Assets.xcassets */; };
 		B40A36282CFA01CA0044D2C6 /* Bridge.js in Resources */ = {isa = PBXBuildFile; fileRef = B40A36222CFA01CA0044D2C6 /* Bridge.js */; };
@@ -100,7 +99,6 @@
 		A0A7BEC52F8FEB0B00F27AE1 /* Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extensions.swift; sourceTree = "<group>"; };
 		A0D3D70F30879AB40075B8F2 /* WiredConnectionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WiredConnectionManager.swift; sourceTree = "<group>"; };
 		A0DA33933094E26400DBF0F1 /* xcode-cloud.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = "xcode-cloud.md"; sourceTree = SOURCE_ROOT; };
-		A0E498042E42194300AA9C23 /* Settings.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; path = Settings.bundle; sourceTree = "<group>"; };
 		A0F7A1782DB68B5A009F3178 /* Logger+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Logger+Extensions.swift"; sourceTree = "<group>"; };
 		B40A35F42CF9DB6A0044D2C6 /* wwWallet.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = wwWallet.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B40A361C2CFA01CA0044D2C6 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -333,7 +331,6 @@
 				B40A36212CFA01CA0044D2C6 /* wwWalletApp.swift */,
 				B40A36202CFA01CA0044D2C6 /* wwWallet.entitlements */,
 				B40A361C2CFA01CA0044D2C6 /* Assets.xcassets */,
-				A0E498042E42194300AA9C23 /* Settings.bundle */,
 				53DF00D4501F39AE4E96D47D /* Localizable.xcstrings */,
 			);
 			path = wwWallet;
@@ -399,7 +396,6 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = B40A36022CF9DB6B0044D2C6 /* Build configuration list for PBXNativeTarget "wwWallet" */;
 			buildPhases = (
-				A0E498062E4220E400AA9C23 /* Prepare Settings.bundle */,
 				B40A35F02CF9DB6A0044D2C6 /* Sources */,
 				B40A35F12CF9DB6A0044D2C6 /* Frameworks */,
 				A0ABC1F730190ABD002E01C2 /* Optionally Embed FaceTecSDK */,
@@ -493,7 +489,6 @@
 				A04CCCD52FBB549800C22FC2 /* CredentialSelectionViewController.xib in Resources */,
 				B40A36272CFA01CA0044D2C6 /* Assets.xcassets in Resources */,
 				B40A36282CFA01CA0044D2C6 /* Bridge.js in Resources */,
-				A0E498052E42194300AA9C23 /* Settings.bundle in Resources */,
 				A05D7AC82DBFB8FB001940B3 /* WebBluetooth.js in Resources */,
 				FACE7EC0FACE7EC0FACE000A /* FaceTec_OCR_Customization.json in Resources */,
 				554471C992E9693CFB004998 /* Localizable.xcstrings in Resources */,
@@ -532,29 +527,6 @@
 				"else",
 				"    echo \"FaceTecSDK: Production framework missing. Skipping (Open Source build).\"",
 				"fi",
-				"",
-			);
-		};
-		A0E498062E4220E400AA9C23 /* Prepare Settings.bundle */ = {
-			isa = PBXShellScriptBuildPhase;
-			alwaysOutOfDate = 1;
-			name = "Prepare Settings.bundle";
-			shellPath = /bin/sh;
-			shellScript = (
-				"TEMPLATE=\"$SRCROOT/wwWallet/Settings.bundle/Root.tpl.plist\"",
-				"DEST=\"$SRCROOT/wwWallet/Settings.bundle/Root.plist\"",
-				"",
-				"sed_expressions=()",
-				"for i in $(seq 1 5); do",
-				"  var=\"BASE_DOMAIN$i\"",
-				"  value=\"${!var}\"",
-				"  safe_value=$(printf '%s\\n' \"$value\" | sed 's/[&/\\]/\\\\&/g')",
-				"  sed_expressions+=(\"-e\" \"s/{{${var}}}/$safe_value/g\")",
-				"done",
-				"",
-				"sed \"${sed_expressions[@]}\" \"$TEMPLATE\" > \"$DEST\"",
-				"",
-				"",
 				"",
 			);
 		};
