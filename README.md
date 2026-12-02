@@ -7,7 +7,6 @@ A wrapper app for the SIROS ID EUDI wallet system.
 - Allows the use of YubiKeys and similar hardware keys for Passkey storage.
 - Supports Bluetooth credential presentation. (unfinished)
 - Optional (proprietary) FaceTec SDK support to allow digital credentials creation from physical passports and ID cards.
-- Contains an AutoFill Credential Provider Extension for Passkeys which are bound to your digital credentials.
 - Will capture calls to [Config.xcconfig](Config.xcconfig)'s `BASE_DOMAINx`, if on the server side, `/.well-known/apple-app-site-association` is configured correctly. 
 
 ## Build
