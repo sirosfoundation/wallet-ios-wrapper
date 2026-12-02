@@ -34,8 +34,7 @@ Instead create a configuration manually.
 ### App ID configuration
 
 - Go here: https://developer.apple.com/account/resources/identifiers/list
-- Create an app ID `com.example.mywallet` with capabilities "App Groups", "Associated Domains", "AutoFill Credential Provider", "NFC Tag Reading".
-- Create another app ID `com.example.mywallet.eaf` for the extension with capabilities "App Groups", "AutoFill Credential Provider".
+- Create an app ID `com.example.mywallet` with capabilities "App Groups", "Associated Domains", "NFC Tag Reading".
 - Create an app group ID `group.com.example.mywallet`.
 - Edit the app group assignment of your newly create app IDs so it contains your app group. 
 
@@ -58,18 +57,18 @@ Now add this app configuration to [Config.xcconfig](Config.xcconfig):
 - Register your development device here: https://developer.apple.com/account/resources/devices/list
   You can find the necessary UDID in Xcode: Xcode -> Open Developer Tool -> Device Hub -> select your device -> Info button
 
-- Create 2 profiles for the app and the autofill extension here: https://developer.apple.com/account/resources/profiles/list
+- Create a profile for the app here: https://developer.apple.com/account/resources/profiles/list
   - Development, iOS App Development
-  - For the app, select the `com.example.mywallet` ID. For the extension select the `com.example.mywallet.eaf` ID.
+  - For the app, select the `com.example.mywallet` ID.
   - Don't use offline support, you will need a new profile every week, otherwise.
   - Select your development certificate.
   - Select your devices.
-  - Give it a sensible name describing its function like e.g. "MyWallet Dev Myname" and "MyWallet AutoFill Dev Myname".
+  - Give it a sensible name describing its function like e.g. "MyWallet Dev Myname".
   
 - Add these profile names in [Config.xcconfig](Config.xcconfig) under `APP_PROVISIONING_PROFILE_SPECIFIER` and `EAF_PROVISIONING_PROFILE_SPECIFIER`.
 - Then let Xcode download the profiles: Xcode -> Settings -> Apple Accounts -> Your developer account (sign in, if you didn't, yet) -> Your Team -> Download Manual Profiles.
 
-- Your code signing issues should be gone. Check the project configuration in the root object (called "wwWallet", currently) -> targets "wwWallet" and "AutoFillExtension" -> "Signing & Capabilities" tab. No red warnings should be seen in the "Debug" sections.
+- Your code signing issues should be gone. Check the project configuration in the root object (called "wwWallet", currently) -> target "wwWallet" -> "Signing & Capabilities" tab. No red warnings should be seen in the "Debug" sections.
 - If not, you might need to restart Xcode, so it will detect your newly created development certificate.
 - If there is still a warning, check if capabilities are configured correctly. You will need to regenerate profiles and reload them through Xcode, if you messed them up earlier.
 - There's also the `CODE_SIGN_IDENTITY` option, but for development purposes, the preconfigured `iPhone Developer` generic value should typically be fine. If not, you instead might want to use a full ID of the certificate instead, which you can see when you press the space bar (preview) while the downloaded cert file is selected in the Finder app. It should be named something like "Apple Development: My Team (A1BC234EF5)".
