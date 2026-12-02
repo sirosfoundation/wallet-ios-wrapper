@@ -115,7 +115,6 @@
 				Config.swift,
 				"Extensions/Data+Extensions.swift",
 				"Extensions/URL+Extensions.swift",
-				"Extensions/UUID+Extensions.swift",
 				Lock.swift,
 			);
 			target = B40A35F32CF9DB6A0044D2C6 /* wwWallet */;
