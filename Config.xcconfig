@@ -13,13 +13,11 @@
 // git update-index --no-skip-worktree Config.xcconfig
 
 APP_BUNDLE_ID[config=Debug] = org.wwwallet.wwwallet
-EAF_BUNDLE_ID[config=Debug] = org.wwwallet.wwwallet.autofill
 APP_GROUP[config=Debug] = group.org.wwwallet.wwwallet
 DEVELOPMENT_TEAM[config=Debug] =
 CODE_SIGN_STYLE[config=Debug] = Manual
 CODE_SIGN_IDENTITY[config=Debug] = iPhone Developer
 APP_PROVISIONING_PROFILE_SPECIFIER[config=Debug] =
-EAF_PROVISIONING_PROFILE_SPECIFIER[config=Debug] =
 BASE_DOMAIN1[config=Debug] = demo.wwwallet.org
 BASE_DOMAIN2[config=Debug] = demo.wwwallet.org
 BASE_DOMAIN3[config=Debug] =
@@ -27,13 +25,11 @@ BASE_DOMAIN4[config=Debug] =
 BASE_DOMAIN5[config=Debug] =
 
 APP_BUNDLE_ID[config=Release] =
-EAF_BUNDLE_ID[config=Release] =
 APP_GROUP[config=Release] =
 DEVELOPMENT_TEAM[config=Release] =
 CODE_SIGN_STYLE[config=Release] = Manual
 CODE_SIGN_IDENTITY[config=Release] =
 APP_PROVISIONING_PROFILE_SPECIFIER[config=Release] =
-EAF_PROVISIONING_PROFILE_SPECIFIER[config=Release] =
 BASE_DOMAIN1[config=Release] =
 BASE_DOMAIN2[config=Release] =
 BASE_DOMAIN3[config=Release] =
