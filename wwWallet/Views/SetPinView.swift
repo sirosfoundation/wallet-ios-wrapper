@@ -140,6 +140,13 @@ struct SetPinView: View {
         VStack {
             Title(NSLocalizedString("Create Your Security Key PIN", comment: ""))
 
+            Text(NSLocalizedString("Your PIN must be at least 4 characters.", comment: ""))
+                .frame(maxWidth: .infinity, alignment: .center)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .font(.callout)
+                .padding(.bottom, 16)
+
             SecureField(NSLocalizedString("PIN", comment: ""), text: $pin1)
                 .focused($fieldFocused, equals: .pin1)
                 .autocapitalization(.none)
