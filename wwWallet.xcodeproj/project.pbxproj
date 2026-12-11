@@ -13,9 +13,6 @@
 		A00436AA2DA7F42C00002721 /* UIViewController+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00436A92DA7F41D00002721 /* UIViewController+Extensions.swift */; };
 		A02CF3992F11675C009D2603 /* YubiKit in Frameworks */ = {isa = PBXBuildFile; productRef = A02CF3982F11675C009D2603 /* YubiKit */; };
 		A02CF39B2F11676F009D2603 /* WebAuthnClientData.swift in Sources */ = {isa = PBXBuildFile; fileRef = A02CF39A2F11676F009D2603 /* WebAuthnClientData.swift */; };
-		A035CEC6309CE1F900998380 /* ErrorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A035CEC5309CE1F900998380 /* ErrorView.swift */; };
-		A04B09EF2DD2021000A1BFF7 /* AuthenticationServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A04B09EE2DD2021000A1BFF7 /* AuthenticationServices.framework */; };
-		A04B09FA2DD2021000A1BFF7 /* AutoFillExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A04B09EC2DD2021000A1BFF7 /* AutoFillExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		A05D7AC82DBFB8FB001940B3 /* WebBluetooth.js in Resources */ = {isa = PBXBuildFile; fileRef = A05D7AC72DBFB8F7001940B3 /* WebBluetooth.js */; };
 		A0833D09308914780037EFB5 /* Title.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0833D08308914780037EFB5 /* Title.swift */; };
 		A0833D0B30891BD30037EFB5 /* ModalViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0833D0A30891BD30037EFB5 /* ModalViewController.swift */; };
@@ -27,14 +24,13 @@
 		A099D37A2DB69750007F6983 /* WKUserScript+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = A099D3792DB69750007F6983 /* WKUserScript+Extensions.swift */; };
 		A099D37C2DB69A71007F6983 /* MessageHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = A099D37B2DB69A71007F6983 /* MessageHandler.swift */; };
 		A099D37E2DB6A1F7007F6983 /* WKUserContentController+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = A099D37D2DB6A1F7007F6983 /* WKUserContentController+Extensions.swift */; };
-		A0A611002DE9C7B800BF10CE /* SwiftCBOR in Frameworks */ = {isa = PBXBuildFile; productRef = A0A610FF2DE9C7B800BF10CE /* SwiftCBOR */; };
 		A0A7BEC62F8FEB0B00F27AE1 /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0A7BEC52F8FEB0B00F27AE1 /* Extensions.swift */; };
 		A0B2FADD30AB24E700622225 /* CheckboxToggleStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0B2FADC30AB24E700622225 /* CheckboxToggleStyle.swift */; };
 		A0D3D71030879AB40075B8F2 /* WiredConnectionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0D3D70F30879AB40075B8F2 /* WiredConnectionManager.swift */; };
 		A0D3D81A3087C88F0075B8F2 /* PinEntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0D3D8193087C88F0075B8F2 /* PinEntryView.swift */; };
 		A0DAF6D8308A4718009F4DC9 /* KeyTouchInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0DAF6D7308A4718009F4DC9 /* KeyTouchInfoView.swift */; };
 		A0DAF73C308A6F67009F4DC9 /* SetPinView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0DAF73B308A6F67009F4DC9 /* SetPinView.swift */; };
-		A0E498052E42194300AA9C23 /* Settings.bundle in Resources */ = {isa = PBXBuildFile; fileRef = A0E498042E42194300AA9C23 /* Settings.bundle */; };
+		A0DDBCEC30CC1A9B00EF6842 /* ErrorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A035CEC5309CE1F900998380 /* ErrorView.swift */; };
 		A0F7A1792DB68B5A009F3178 /* Logger+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0F7A1782DB68B5A009F3178 /* Logger+Extensions.swift */; };
 		B40A36272CFA01CA0044D2C6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B40A361C2CFA01CA0044D2C6 /* Assets.xcassets */; };
 		B40A36282CFA01CA0044D2C6 /* Bridge.js in Resources */ = {isa = PBXBuildFile; fileRef = B40A36222CFA01CA0044D2C6 /* Bridge.js */; };
@@ -52,13 +48,6 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		A04B09F82DD2021000A1BFF7 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = B40A35EC2CF9DB6A0044D2C6 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = A04B09EB2DD2021000A1BFF7;
-			remoteInfo = AutoFillExtension;
-		};
 		A090AC272F642E4F00ADE0B2 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = B40A35EC2CF9DB6A0044D2C6 /* Project object */;
@@ -74,7 +63,6 @@
 			dstPath = "";
 			dstSubfolder = PlugIns;
 			files = (
-				A04B09FA2DD2021000A1BFF7 /* AutoFillExtension.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 		};
@@ -88,7 +76,6 @@
 		A031F7052F8D380300EE5ACF /* CHANGELOG.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = CHANGELOG.md; sourceTree = SOURCE_ROOT; };
 		A035CEC5309CE1F900998380 /* ErrorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorView.swift; sourceTree = "<group>"; };
 		A04B09E72DD1FEB900A1BFF7 /* wwWallet-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "wwWallet-Info.plist"; sourceTree = SOURCE_ROOT; };
-		A04B09EC2DD2021000A1BFF7 /* AutoFillExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = AutoFillExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		A04B09EE2DD2021000A1BFF7 /* AuthenticationServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AuthenticationServices.framework; path = System/Library/Frameworks/AuthenticationServices.framework; sourceTree = SDKROOT; };
 		A04B0A002DD2035C00A1BFF7 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = SOURCE_ROOT; };
 		A05D7AC72DBFB8F7001940B3 /* WebBluetooth.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = WebBluetooth.js; sourceTree = "<group>"; };
@@ -112,7 +99,6 @@
 		A0DA33933094E26400DBF0F1 /* xcode-cloud.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = "xcode-cloud.md"; sourceTree = SOURCE_ROOT; };
 		A0DAF6D7308A4718009F4DC9 /* KeyTouchInfoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyTouchInfoView.swift; sourceTree = "<group>"; };
 		A0DAF73B308A6F67009F4DC9 /* SetPinView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetPinView.swift; sourceTree = "<group>"; };
-		A0E498042E42194300AA9C23 /* Settings.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; path = Settings.bundle; sourceTree = "<group>"; };
 		A0F7A1782DB68B5A009F3178 /* Logger+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Logger+Extensions.swift"; sourceTree = "<group>"; };
 		B40A35F42CF9DB6A0044D2C6 /* wwWallet.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = wwWallet.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B40A361C2CFA01CA0044D2C6 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -141,31 +127,13 @@
 				Config.swift,
 				"Extensions/Data+Extensions.swift",
 				"Extensions/URL+Extensions.swift",
-				"Extensions/UUID+Extensions.swift",
 				Lock.swift,
-				Passkeys.swift,
-				SecureEnclave.swift,
 			);
 			target = B40A35F32CF9DB6A0044D2C6 /* wwWallet */;
-		};
-		A062D3512DE8C20200B45142 /* Exceptions for "AutoFillExtension" folder in "AutoFillExtension" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Info.plist,
-			);
-			target = A04B09EB2DD2021000A1BFF7 /* AutoFillExtension */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		A04B09F02DD2021000A1BFF7 /* AutoFillExtension */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				A062D3512DE8C20200B45142 /* Exceptions for "AutoFillExtension" folder in "AutoFillExtension" target */,
-			);
-			path = AutoFillExtension;
-			sourceTree = "<group>";
-		};
 		A062D3432DE892C300B45142 /* Shared */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
@@ -202,13 +170,6 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		A04B09E92DD2021000A1BFF7 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			files = (
-				A0A611002DE9C7B800BF10CE /* SwiftCBOR in Frameworks */,
-				A04B09EF2DD2021000A1BFF7 /* AuthenticationServices.framework in Frameworks */,
-			);
-		};
 		A090AC202F642E4F00ADE0B2 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
@@ -321,7 +282,6 @@
 			children = (
 				B40A36252CFA01CA0044D2C6 /* wwWallet */,
 				A062D3432DE892C300B45142 /* Shared */,
-				A04B09F02DD2021000A1BFF7 /* AutoFillExtension */,
 				A090AC242F642E4F00ADE0B2 /* wwWalletTests */,
 				A04B09ED2DD2021000A1BFF7 /* Frameworks */,
 				B40A35F52CF9DB6A0044D2C6 /* Products */,
@@ -332,7 +292,6 @@
 			isa = PBXGroup;
 			children = (
 				B40A35F42CF9DB6A0044D2C6 /* wwWallet.app */,
-				A04B09EC2DD2021000A1BFF7 /* AutoFillExtension.appex */,
 				A090AC232F642E4F00ADE0B2 /* wwWalletTests.xctest */,
 			);
 			name = Products;
@@ -351,7 +310,6 @@
 				B40A36212CFA01CA0044D2C6 /* wwWalletApp.swift */,
 				B40A36202CFA01CA0044D2C6 /* wwWallet.entitlements */,
 				B40A361C2CFA01CA0044D2C6 /* Assets.xcassets */,
-				A0E498042E42194300AA9C23 /* Settings.bundle */,
 				53DF00D4501F39AE4E96D47D /* Localizable.xcstrings */,
 			);
 			path = wwWallet;
@@ -370,28 +328,6 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		A04B09EB2DD2021000A1BFF7 /* AutoFillExtension */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = A04B09FC2DD2021000A1BFF7 /* Build configuration list for PBXNativeTarget "AutoFillExtension" */;
-			buildPhases = (
-				A04B09E82DD2021000A1BFF7 /* Sources */,
-				A04B09E92DD2021000A1BFF7 /* Frameworks */,
-				A04B09EA2DD2021000A1BFF7 /* Resources */,
-			);
-			buildRules = (
-			);
-			fileSystemSynchronizedGroups = (
-				A04B09F02DD2021000A1BFF7 /* AutoFillExtension */,
-				A062D3432DE892C300B45142 /* Shared */,
-			);
-			name = AutoFillExtension;
-			packageProductDependencies = (
-				A0A610FF2DE9C7B800BF10CE /* SwiftCBOR */,
-			);
-			productName = AutoFillExtension;
-			productReference = A04B09EC2DD2021000A1BFF7 /* AutoFillExtension.appex */;
-			productType = "com.apple.product-type.app-extension";
-		};
 		A090AC222F642E4F00ADE0B2 /* wwWalletTests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = A090AC292F642E4F00ADE0B2 /* Build configuration list for PBXNativeTarget "wwWalletTests" */;
@@ -417,7 +353,6 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = B40A36022CF9DB6B0044D2C6 /* Build configuration list for PBXNativeTarget "wwWallet" */;
 			buildPhases = (
-				A0E498062E4220E400AA9C23 /* Prepare Settings.bundle */,
 				B40A35F02CF9DB6A0044D2C6 /* Sources */,
 				B40A35F12CF9DB6A0044D2C6 /* Frameworks */,
 				A0ABC1F730190ABD002E01C2 /* Optionally Embed FaceTecSDK */,
@@ -426,9 +361,6 @@
 				FACE7EC0FACE7EC0FACE000F /* Swap FaceTecSDKForDevelopment Framework */,
 			);
 			buildRules = (
-			);
-			dependencies = (
-				A04B09F92DD2021000A1BFF7 /* PBXTargetDependency */,
 			);
 			name = wwWallet;
 			packageProductDependencies = (
@@ -447,12 +379,8 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 2630;
-				LastUpgradeCheck = 2710;
+				LastUpgradeCheck = 2720;
 				TargetAttributes = {
-					A04B09EB2DD2021000A1BFF7 = {
-						CreatedOnToolsVersion = 16.3;
-						LastSwiftMigration = 1630;
-					};
 					A090AC222F642E4F00ADE0B2 = {
 						CreatedOnToolsVersion = 26.3;
 						TestTargetID = B40A35F32CF9DB6A0044D2C6;
@@ -477,7 +405,6 @@
 			mainGroup = B40A35EB2CF9DB6A0044D2C6;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				A0A610FE2DE9C7B800BF10CE /* XCRemoteSwiftPackageReference "SwiftCBOR" */,
 				A003932E2F1A6C400072EDF5 /* XCRemoteSwiftPackageReference "yubikit-swift" */,
 			);
 			preferredProjectObjectVersion = 90;
@@ -486,18 +413,12 @@
 			projectRoot = "";
 			targets = (
 				B40A35F32CF9DB6A0044D2C6 /* wwWallet */,
-				A04B09EB2DD2021000A1BFF7 /* AutoFillExtension */,
 				A090AC222F642E4F00ADE0B2 /* wwWalletTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		A04B09EA2DD2021000A1BFF7 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			files = (
-			);
-		};
 		A090AC212F642E4F00ADE0B2 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
@@ -510,7 +431,6 @@
 				B4FB6A982D0C404200647AED /* Shared.js in Resources */,
 				B40A36272CFA01CA0044D2C6 /* Assets.xcassets in Resources */,
 				B40A36282CFA01CA0044D2C6 /* Bridge.js in Resources */,
-				A0E498052E42194300AA9C23 /* Settings.bundle in Resources */,
 				A05D7AC82DBFB8FB001940B3 /* WebBluetooth.js in Resources */,
 				FACE7EC0FACE7EC0FACE000A /* FaceTec_OCR_Customization.json in Resources */,
 				554471C992E9693CFB004998 /* Localizable.xcstrings in Resources */,
@@ -549,29 +469,6 @@
 				"else",
 				"    echo \"FaceTecSDK: Production framework missing. Skipping (Open Source build).\"",
 				"fi",
-				"",
-			);
-		};
-		A0E498062E4220E400AA9C23 /* Prepare Settings.bundle */ = {
-			isa = PBXShellScriptBuildPhase;
-			alwaysOutOfDate = 1;
-			name = "Prepare Settings.bundle";
-			shellPath = /bin/sh;
-			shellScript = (
-				"TEMPLATE=\"$SRCROOT/wwWallet/Settings.bundle/Root.tpl.plist\"",
-				"DEST=\"$SRCROOT/wwWallet/Settings.bundle/Root.plist\"",
-				"",
-				"sed_expressions=()",
-				"for i in $(seq 1 5); do",
-				"  var=\"BASE_DOMAIN$i\"",
-				"  value=\"${!var}\"",
-				"  safe_value=$(printf '%s\\n' \"$value\" | sed 's/[&/\\]/\\\\&/g')",
-				"  sed_expressions+=(\"-e\" \"s/{{${var}}}/$safe_value/g\")",
-				"done",
-				"",
-				"sed \"${sed_expressions[@]}\" \"$TEMPLATE\" > \"$DEST\"",
-				"",
-				"",
 				"",
 			);
 		};
@@ -620,11 +517,6 @@
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		A04B09E82DD2021000A1BFF7 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			files = (
-			);
-		};
 		A090AC1F2F642E4F00ADE0B2 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
@@ -640,7 +532,6 @@
 				A0DAF73C308A6F67009F4DC9 /* SetPinView.swift in Sources */,
 				A099D37E2DB6A1F7007F6983 /* WKUserContentController+Extensions.swift in Sources */,
 				B40A36292CFA01CA0044D2C6 /* BridgeModel.swift in Sources */,
-				A035CEC6309CE1F900998380 /* ErrorView.swift in Sources */,
 				B43CB36F2D030CD900634811 /* WKScriptMessage+Extensions.swift in Sources */,
 				A0991DD8308A34D8005C3B98 /* Modal.swift in Sources */,
 				A0991DD9308A34D8005C3B98 /* CredentialSelectionView.swift in Sources */,
@@ -655,6 +546,7 @@
 				A0B2FADD30AB24E700622225 /* CheckboxToggleStyle.swift in Sources */,
 				B40A362C2CFA01CA0044D2C6 /* wwWalletApp.swift in Sources */,
 				A0F7A1792DB68B5A009F3178 /* Logger+Extensions.swift in Sources */,
+				A0DDBCEC30CC1A9B00EF6842 /* ErrorView.swift in Sources */,
 				A0D3D81A3087C88F0075B8F2 /* PinEntryView.swift in Sources */,
 				A0D3D71030879AB40075B8F2 /* WiredConnectionManager.swift in Sources */,
 				B40A362D2CFA01CA0044D2C6 /* WebView.swift in Sources */,
@@ -667,11 +559,6 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		A04B09F92DD2021000A1BFF7 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = A04B09EB2DD2021000A1BFF7 /* AutoFillExtension */;
-			targetProxy = A04B09F82DD2021000A1BFF7 /* PBXContainerItemProxy */;
-		};
 		A090AC282F642E4F00ADE0B2 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = B40A35F32CF9DB6A0044D2C6 /* wwWallet */;
@@ -680,61 +567,6 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		A04B09FD2DD2021000A1BFF7 /* Debug configuration for PBXNativeTarget "AutoFillExtension" */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = A04B0A002DD2035C00A1BFF7 /* Config.xcconfig */;
-			buildSettings = {
-				CLANG_ENABLE_MODULES = YES;
-				CODE_SIGN_ENTITLEMENTS = AutoFillExtension/AutoFillExtension.entitlements;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = AutoFillExtension/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = AutoFillExtension;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				IPHONEOS_DEPLOYMENT_TARGET = 18.4;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(EAF_BUNDLE_ID)";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE_SPECIFIER = "$(EAF_PROVISIONING_PROFILE_SPECIFIER)";
-				SKIP_INSTALL = YES;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "Shared/wwWallet-Bridging-Header.h";
-				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
-		};
-		A04B09FE2DD2021000A1BFF7 /* Release configuration for PBXNativeTarget "AutoFillExtension" */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = A04B0A002DD2035C00A1BFF7 /* Config.xcconfig */;
-			buildSettings = {
-				CLANG_ENABLE_MODULES = YES;
-				CODE_SIGN_ENTITLEMENTS = AutoFillExtension/AutoFillExtension.entitlements;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = AutoFillExtension/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = AutoFillExtension;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				IPHONEOS_DEPLOYMENT_TARGET = 18.4;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(EAF_BUNDLE_ID)";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE_SPECIFIER = "$(EAF_PROVISIONING_PROFILE_SPECIFIER)";
-				SKIP_INSTALL = YES;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "Shared/wwWallet-Bridging-Header.h";
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Release;
-		};
 		A090AC2A2F642E4F00ADE0B2 /* Debug configuration for PBXNativeTarget "wwWalletTests" */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = A04B0A002DD2035C00A1BFF7 /* Config.xcconfig */;
@@ -986,14 +818,6 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		A04B09FC2DD2021000A1BFF7 /* Build configuration list for PBXNativeTarget "AutoFillExtension" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				A04B09FD2DD2021000A1BFF7 /* Debug configuration for PBXNativeTarget "AutoFillExtension" */,
-				A04B09FE2DD2021000A1BFF7 /* Release configuration for PBXNativeTarget "AutoFillExtension" */,
-			);
-			defaultConfigurationName = Release;
-		};
 		A090AC292F642E4F00ADE0B2 /* Build configuration list for PBXNativeTarget "wwWalletTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -1029,14 +853,6 @@
 				minimumVersion = 1.1.1;
 			};
 		};
-		A0A610FE2DE9C7B800BF10CE /* XCRemoteSwiftPackageReference "SwiftCBOR" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/valpackett/SwiftCBOR";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 0.5.0;
-			};
-		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -1048,11 +864,6 @@
 		A02CF3982F11675C009D2603 /* YubiKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = YubiKit;
-		};
-		A0A610FF2DE9C7B800BF10CE /* SwiftCBOR */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = A0A610FE2DE9C7B800BF10CE /* XCRemoteSwiftPackageReference "SwiftCBOR" */;
-			productName = SwiftCBOR;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
