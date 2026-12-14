@@ -104,6 +104,8 @@ struct SetPinView: View {
                 Image(systemName: "exclamationmark.triangle")
                     .font(.system(size: 40))
                     .foregroundStyle(Color.accent)
+                    .frame(width: 64, height: 64)
+                    .background(Color.outlineButtonBackground)
            }
             .padding()
             .background(Color(uiColor: .tertiarySystemBackground))
