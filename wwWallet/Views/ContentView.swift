@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import AuthenticationServices
 import OSLog
 
 struct ContentView: View {
@@ -98,12 +97,6 @@ struct ContentView: View {
         .ignoresSafeArea(edges: .bottom)
 #endif
         .background(bgColor)
-        .onAppear {
-            Task {
-                // Point the user at the passkeys auto-fill feature.
-                await ASSettingsHelper.requestToTurnOnCredentialProviderExtension()
-            }
-        }
         .preferredColorScheme(.dark)
     }
 }
