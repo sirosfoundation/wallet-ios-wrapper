@@ -151,6 +151,7 @@ struct SetPinView: View {
 
             SecureField(NSLocalizedString("PIN", comment: ""), text: $pin1)
                 .focused($fieldFocused, equals: .pin1)
+                .textContentType(.none)
                 .autocapitalization(.none)
                 .autocorrectionDisabled()
                 .textFieldStyle(.roundedBorder)
@@ -161,6 +162,7 @@ struct SetPinView: View {
 
             SecureField(NSLocalizedString("Confirm PIN", comment: ""), text: $pin2)
                 .focused($fieldFocused, equals: .pin2)
+                .textContentType(.none)
                 .autocapitalization(.none)
                 .autocorrectionDisabled()
                 .textFieldStyle(.roundedBorder)
@@ -186,7 +188,11 @@ struct SetPinView: View {
             .buttonStyle(.outlineButton)
         }
         .onAppear {
-            fieldFocused = .pin1
+            Task { @MainActor in
+                try? await Task.sleep(nanoseconds: UInt64(0.1 * Double(NSEC_PER_SEC)))
+
+                fieldFocused = .pin1
+            }
         }
     }
 
