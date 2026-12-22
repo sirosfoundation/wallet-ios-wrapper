@@ -7,7 +7,6 @@
 
 import SwiftUI
 @preconcurrency import WebKit
-//import CoreBluetooth
 import OSLog
 
 struct WebView: UIViewRepresentable {
@@ -21,12 +20,18 @@ struct WebView: UIViewRepresentable {
         Coordinator(url: url, model: model)
     }
     
+    @MainActor
     class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate {
 
-        var url: URL
+        var url: URL {
+            didSet {
+                pendingCallback = nil
+                proximity.stop()
+            }
+        }
         let model: BridgeModel
-//        let bleServer = BLEServer.shared
-//        let bleClient = BLEClient.shared
+        private var pendingCallback: URL?
+        let proximity = ProximityBridge()
         
         private let log = Logger(with: Coordinator.self)
 
@@ -52,6 +57,9 @@ struct WebView: UIViewRepresentable {
             }
 
             ucc.addPageHandler(named: "__login_status_changed__") { [weak self] message in
+                if message.frameInfo.isMainFrame, message.body as? String == "locked" {
+                    self?.proximity.stop()
+                }
                 return try await self?.model.loginStatusChanged(message)
             }
 
@@ -63,69 +71,10 @@ struct WebView: UIViewRepresentable {
 
             ucc.addUserScript(.nativeWrapperScript!)
 
-
-            // BLE hooks
-            ucc.addPageHandler(named: "__bluetoothStatus__") { [weak self] message in
-                self?.log.debug("Status message: \(message)")
-
-                return nil
+            ucc.addPageHandler(named: "__proximity__") { [weak self] message in
+                guard let self else { throw CancellationError() }
+                return try proximity.handle(message, host: url.host)
             }
-
-            ucc.addPageHandler(named: "__bluetoothTerminate__") {[weak self] message in
-                self?.log.debug("⚙️ Terminate message: \(message.stringBody ?? "(unknown encoding)")")
-
-//                self?.bleClient.disconnect()
-//                self?.bleServer.disconnect()
-
-                return true
-            }
-
-            ucc.addPageHandler(named: "__bluetoothCreateServer__") { [weak self] message in
-                self?.log.debug("⚙️ Create server message: \(message.stringBody ?? "(unknown encoding)")")
-
-                return nil
-            }
-
-            ucc.addPageHandler(named: "__bluetoothCreateClient__") { [weak self] message in
-                self?.log.debug("⚙️ Create client message: \(message.stringBody ?? "(unknown encoding)")")
-
-                let uuidString: String = try message.decode()
-
-                return nil // await self?.bleClient.startScanning(for: CBUUID(string: uuidString))
-            }
-
-            ucc.addPageHandler(named: "__bluetoothSendToServer__") { [weak self] message in
-                self?.log.debug("⚙️ Send to server message: \(message.stringBody ?? "(unknown encoding)")")
-
-                guard let data = message.stringBody?.dropFirst().dropLast().data(using: .utf8) else {
-                    throw Errors.cannotDecodeMessage
-                }
-
-                let result = try WKScriptMessage.decoder.decode([UInt8].self, from: data)
-
-                return nil // await self?.bleClient.sendToServer(data: Data(result))
-            }
-
-            ucc.addPageHandler(named: "__bluetoothSendToClient__") { [weak self] message in
-                self?.log.debug("⚙️ Send to client message: \(message.stringBody ?? "(unknown encoding)")")
-
-                return nil
-            }
-
-            ucc.addPageHandler(named: "__bluetoothReceiveFromClient__") { [weak self] message in
-                self?.log.debug("⚙️ Receive from client message: \(message.stringBody ?? "(unknown encoding)")")
-
-                return nil
-            }
-
-            ucc.addPageHandler(named: "__bluetoothReceiveFromServer__") { [weak self] _ in
-                self?.log.debug("⚙️ Receive from server")
-
-                return nil //await self?.bleClient.receiveFromServer()
-            }
-
-//            ucc.addUserScript(.bluetoothScript!)
-
 
             let configuration = WKWebViewConfiguration()
             configuration.limitsNavigationsToAppBoundDomains = true
@@ -133,8 +82,14 @@ struct WebView: UIViewRepresentable {
 
             let wkWebView = WKWebView(frame: .zero, configuration: configuration)
 
-            model.loadURLCallback = { url in
-                wkWebView.load(URLRequest(url: url))
+            model.loadURLCallback = { [weak self] url, asCallback in
+                guard let self else { return }
+                pendingCallback = asCallback ? url : nil
+                if !asCallback {
+                    wkWebView.load(URLRequest(url: url))
+                } else if !wkWebView.isLoading {
+                    openPendingCallback(in: wkWebView)
+                }
             }
 
             let request = URLRequest(url: url)
@@ -148,7 +103,43 @@ struct WebView: UIViewRepresentable {
         }()
         
 
+        // A cold launch can redirect the wallet root to its tenant before the callback.
+        private func openPendingCallback(in webView: WKWebView) {
+            guard let link = pendingCallback, let page = webView.url, page.host == url.host,
+                  let target = Self.callbackURL(for: link, on: page) else { return }
+
+            pendingCallback = nil
+            webView.load(URLRequest(url: target))
+        }
+
+        nonisolated static func callbackURL(for link: URL, on page: URL) -> URL? {
+            guard var target = URLComponents(url: page, resolvingAgainstBaseURL: false),
+                  let source = URLComponents(url: link, resolvingAgainstBaseURL: false) else { return nil }
+
+            let path = target.percentEncodedPath.split(separator: "/")
+            if let id = path.firstIndex(of: "id"), id + 1 < path.count {
+                target.percentEncodedPath = "/" + path.prefix(id + 2).joined(separator: "/") + "/cb"
+            } else {
+                target.percentEncodedPath = "/cb"
+            }
+            target.percentEncodedQuery = source.percentEncodedQuery
+            target.fragment = nil
+            return target.url
+        }
+
         // MARK: WKNavigationDelegate
+
+        func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
+            proximity.stop()
+        }
+
+        func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+            proximity.stop()
+        }
+
+        func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+            openPendingCallback(in: webView)
+        }
 
         func webView(
             _ webView: WKWebView,
@@ -241,6 +232,10 @@ struct WebView: UIViewRepresentable {
         }
     }
     
+    static func dismantleUIView(_ uiView: WKWebView, coordinator: Coordinator) {
+        coordinator.proximity.stop()
+    }
+
     func makeUIView(context: Context) -> WKWebView {
         return context.coordinator.wkWebView
     }

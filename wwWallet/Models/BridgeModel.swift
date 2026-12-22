@@ -20,7 +20,7 @@ import FaceTecSDK
     var sentMessage: String?
 
     @MainActor
-    var loadURLCallback: ((URL) -> Void)?
+    var loadURLCallback: ((URL, Bool) -> Void)?
 
     private static let pinCacheTimeoutNs = 60 * NSEC_PER_SEC
 
@@ -45,10 +45,10 @@ import FaceTecSDK
     private let log: Logger = Logger(for: BridgeModel.self)
 
 
-    func openUrl(_ url: URL) {
+    func openUrl(_ url: URL, asCallback: Bool = false) {
         Task {
             await MainActor.run {
-                loadURLCallback?(url)
+                loadURLCallback?(url, asCallback)
             }
         }
     }
@@ -297,32 +297,8 @@ import FaceTecSDK
             throw error
         }
 
-        // wallet-frontend's UriHandlerProvider expects the credential offer's
-        // query string to arrive at its tenant-scoped `cb` route — it detects
-        // `openid-credential-offer://` by inspecting `window.location.href`
-        // and rewrites to `buildPath('cb?<query>')` itself, but WKWebView
-        // can't navigate to a non-http(s) scheme at all, so that JS never
-        // runs. Replicate the same transform natively: derive the tenant
-        // base (`/id/<tenant>/`) from the *current* page's path — not just
-        // its last component, which breaks on trailing slashes (e.g. the Add
-        // Credentials page's `/id/default/add/`) — and append `cb`.
-        if
-            let currentURL = await message.webView?.url,
-            var targetComponents = URLComponents(url: currentURL, resolvingAgainstBaseURL: false),
-            let offerComponents = URLComponents(string: credentialOfferURI)
-        {
-            let pathComponents = targetComponents.path.split(separator: "/", omittingEmptySubsequences: true).map(String.init)
-            if let idIndex = pathComponents.firstIndex(of: "id"), idIndex + 1 < pathComponents.count {
-                let tenantBase = pathComponents[0...(idIndex + 1)]
-                targetComponents.path = "/" + tenantBase.joined(separator: "/") + "/cb"
-            } else {
-                targetComponents.path = "/cb"
-            }
-            targetComponents.query = offerComponents.query
-
-            if let url = targetComponents.url {
-                openUrl(url)
-            }
+        if let offer = URL(string: credentialOfferURI) {
+            openUrl(offer, asCallback: true)
         }
 
         return nil
