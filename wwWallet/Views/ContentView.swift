@@ -37,24 +37,8 @@ struct ContentView: View {
                     .onOpenURL { url in
                         let log = Logger(with: self)
 
-                        if url.scheme == "haip" || url.scheme == "openid4vp",
-                           var urlc = URLComponents(url: url, resolvingAgainstBaseURL: false)
-                        {
-                            // haip URLs should basically consist of URL query components.
-                            // Rewrite scheme, host and path to what is needed for our web frontend.
-
-                            urlc.scheme = "https"
-                            urlc.host = Config.baseDomain
-                            urlc.path = "/cb"
-
-                            if let url = urlc.url {
-                                log.info("Opening haip URL: \(url)")
-
-                                model.openUrl(url)
-                            }
-                            else {
-                                log.warning("Could not build URL in our own domain \"\(Config.baseDomain)\" from haip URL: \(url) -> \(urlc)")
-                            }
+                        if url.scheme == "haip" || url.scheme == "openid4vp" {
+                            model.openUrl(url, asCallback: true)
                         }
                         else if url.host == Config.baseDomain {
                             log.info("Opening URL in our own domain \"\(Config.baseDomain)\": \(url)")

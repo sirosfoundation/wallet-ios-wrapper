@@ -8,37 +8,44 @@
 window.nativeWrapper = (function (nativeWrapper) {
     console.log("Initializing nativeWrapper");
 
-    function createBluetoothMethod(funcName) {
-        nativeWrapper[funcName] = function (arg) {
-            console.log("NativeWrapper, ", funcName, arg);
+    if (window === window.top) {
+        const handlers = new Map();
+        const channel = window.webkit.messageHandlers.__proximity__;
+        let session;
 
-            return window.webkit.messageHandlers['__' + funcName + '__']
-            .postMessage(stringify(arg))
-            .then(function (msg) {
-                console.log(funcName, "raw result:", msg);
+        nativeWrapper.onProximityRequest = (name, handler) => {
+            handlers.set(name, handler);
+            return () => {
+                if (handlers.get(name) === handler) handlers.delete(name);
+            };
+        };
 
-                var reply = JSON.parse(msg);
-                console.log(funcName, "result:", reply);
+        nativeWrapper.proximityStart = async ({ mode }) => {
+            const id = crypto.randomUUID();
+            session = id;
+            try {
+                const result = await channel.postMessage({ action: 'start', mode, session: id });
+                if (session !== id) throw new Error('Proximity session ended');
+                return result;
+            } catch (error) {
+                if (session === id) session = undefined;
+                throw error;
+            }
+        };
 
-                return reply;
-              })
-              .catch(
-                  function (err) {
-                      console.log("error: ", err);
-                      throw err;
-                  }
-              );
+        nativeWrapper.proximityStop = async () => {
+            const id = session;
+            session = undefined;
+            if (id) await channel.postMessage({ action: 'stop', session: id });
+        };
+
+        nativeWrapper.__proximityRequest = async (id, name, payload) => {
+            if (!session || id !== session) throw new Error('Proximity session ended');
+            const handler = handlers.get(name);
+            if (!handler && name !== 'step') throw new Error('No proximity handler');
+            return (await handler?.(payload)) ?? null;
         };
     }
-
-    createBluetoothMethod('bluetoothStatus');
-    createBluetoothMethod('bluetoothTerminate');
-    createBluetoothMethod('bluetoothCreateServer');
-    createBluetoothMethod('bluetoothCreateClient');
-    createBluetoothMethod('bluetoothSendToServer');
-    createBluetoothMethod('bluetoothSendToClient');
-    createBluetoothMethod('bluetoothReceiveFromClient');
-    createBluetoothMethod('bluetoothReceiveFromServer');
 
     // Fire-and-forget, matching the `startScanPhysicalId?(): void` contract in
     // wallet-frontend's NativeWrapperProvider.tsx (no Promise/return value expected,

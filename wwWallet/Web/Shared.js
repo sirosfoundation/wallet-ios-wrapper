@@ -41,5 +41,5 @@ function CM_base64url_encode(uint8array) {
                 .join(''))
     .replace(/\+/g, '-')
     .replace(/\//g, '_')
-    .replace(/=+${'$'}/, '');
+    .replace(/=+$/, '');
 }

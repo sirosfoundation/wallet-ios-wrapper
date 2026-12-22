@@ -1,0 +1,40 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSBluetoothAlwaysUsageDescription" : {
+      "localizations" : {
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Μέσω Bluetooth μπορείτε να μοιραστείτε ένα πιστοποιητικό με μια κοντινή συσκευή ανάγνωσης, αφού εγκρίνετε το αίτημά της."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth lets you share a credential with a nearby reader after you approve its request."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetoothin avulla voit jakaa todistuksen lähellä olevalle lukijalle, kun olet hyväksynyt sen pyynnön."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pode partilhar uma credencial por Bluetooth com um leitor próximo depois de aprovar o pedido."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "När du har godkänt en förfrågan från en läsare i närheten kan du dela ett intyg via Bluetooth."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.1"
+}
